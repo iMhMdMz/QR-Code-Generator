@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تولیدکننده QR Code</title>
+    <meta name="description" content="تبدیل متن یا لینک به QR Code با طراحی فارسی و راست‌به‌چپ" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card">
+        <div class="hero">
+          <h1>تولیدکننده QR Code</h1>
+          <p>متن، لینک یا اطلاعات خود را وارد کنید و به‌صورت لحظه‌ای QR بسازید.</p>
+        </div>
+
+        <form id="qr-form" class="qr-form">
+          <label for="qr-input">متن یا لینک</label>
+          <textarea
+            id="qr-input"
+            rows="5"
+            placeholder="مثلاً: https://example.com یا هر متن دیگری"
+          ></textarea>
+
+          <div class="controls">
+            <div class="field">
+              <label for="size">اندازه QR</label>
+              <select id="size">
+                <option value="180">180px</option>
+                <option value="220" selected>220px</option>
+                <option value="260">260px</option>
+                <option value="320">320px</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="level">سطح تصحیح خطا</label>
+              <select id="level">
+                <option value="L">کم</option>
+                <option value="M" selected>متوسط</option>
+                <option value="Q">بالا</option>
+                <option value="H">خیلی بالا</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">تولید QR</button>
+            <button type="button" id="clear-btn" class="secondary">پاک کردن</button>
+          </div>
+        </form>
+
+        <section class="result-panel" aria-live="polite">
+          <div id="qr-output" class="qr-output">
+            <div class="empty-state">
+              <p>هنوز QR ایجاد نشده است.</p>
+              <span>برای شروع، متن یا لینک خود را وارد کنید.</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" id="download-btn" class="secondary" disabled>دانلود تصویر</button>
+            <p id="status-text" class="status">آماده برای ساخت QR</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
